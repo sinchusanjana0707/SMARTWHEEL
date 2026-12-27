@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMARTWHEEL | Vehicle Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SMARTWHEEL</h2>
+                <small>VEHICLE MANAGEMENT</small>
+            </div>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+        <a href="#dashboard" class="nav active">▦ Dashboard</a>
+        <a href="#vehicles" class="nav">🚘 Vehicles</a>
+        <a href="#maintenance" class="nav">🔧 Maintenance</a>
+        <a href="#analytics" class="nav">▥ Analytics</a>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <strong>SMARTWHEEL</strong>
+                <p>Manage your fleet with confidence.</p>
+                <span>Java Inheritance Project</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">FLEET OVERVIEW</p>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="top-actions">
+                <span class="live-dot">System Online</span>
+                <button class="primary-btn" onclick="openForm()">
+                    + Add Vehicle
+                </button>
+            </div>
+        </header>
+
+        <section id="dashboard">
+            <div class="welcome">
+                <div>
+                    <span class="welcome-tag">SMART FLEET MANAGEMENT</span>
+                    <h2>Welcome to SMARTWHEEL</h2>
+                    <p>Monitor, manage and maintain your vehicles in one place.</p>
+                </div>
+                <div class="welcome-art">🚘</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-icon blue">🚘</span>
+                    <p>Total Vehicles</p>
+                    <h2 id="totalCount">0</h2>
+                    <small>Registered vehicles</small>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon purple">🚗</span>
+                    <p>Cars</p>
+                    <h2 id="carCount">0</h2>
+                    <small>Cars in the fleet</small>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon orange">🏍️</span>
+                    <p>Bikes</p>
+                    <h2 id="bikeCount">0</h2>
+                    <small>Bikes in the fleet</small>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon green">🚌</span>
+                    <p>Buses</p>
+                    <h2 id="busCount">0</h2>
+                    <small>Buses in the fleet</small>
+                </div>
+            </div>
+
+            <div class="dashboard-grid" id="analytics">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Fleet Analytics</h3>
+                            <p>Vehicle category distribution</p>
+                        </div>
+                        <span class="mini-label">LIVE DATA</span>
+                    </div>
+                    <div id="chart" class="chart"></div>
+                    <div class="chart-legend">
+                        <span>🔵 Cars</span>
+                        <span>🟣 Bikes</span>
+                        <span>🟠 Buses</span>
+                    </div>
+                </section>
+
+                <section class="panel" id="maintenance">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Maintenance Overview</h3>
+                            <p>Upcoming service dates</p>
+                        </div>
+                    </div>
+                    <div id="maintenanceSummary" class="maintenance-summary"></div>
+                </section>
+            </div>
+        </section>
+
+        <section id="vehicles" class="vehicles-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FLEET DIRECTORY</p>
+                    <h2>Vehicle Collection</h2>
+                    <p>Manage all registered vehicles.</p>
+                </div>
+                <button class="outline-btn" onclick="downloadCSV()">
+                    ↓ Export CSV
+                </button>
+            </div>
+
+            <div class="toolbar">
+                <input id="searchInput"
+                       type="search"
+                       placeholder="Search brand, model or vehicle number...">
+                <select id="filterType">
+                    <option value="All">All Vehicles</option>
+                    <option value="Car">Cars</option>
+                    <option value="Bike">Bikes</option>
+                    <option value="Bus">Buses</option>
+                </select>
+                <select id="filterStatus">
+                    <option value="All">All Status</option>
+                    <option value="Available">Available</option>
+                    <option value="In Service">In Service</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div id="vehicleGrid" class="vehicle-grid"></div>
+            <div id="emptyMessage" class="empty-message" hidden>
+                <div>🚘</div>
+                <h3>No vehicles found</h3>
+                <p>Add your first vehicle to get started.</p>
+                <button class="primary-btn" onclick="openForm()">
+                    Add Vehicle
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            <strong>SMARTWHEEL</strong>
+            <span>Java Inheritance Based Vehicle Management System</span>
+        </footer>
+    </main>
+</div>
+
+<!-- Add / Edit Form -->
+<div class="modal" id="vehicleModal">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <div>
+                <p class="eyebrow">VEHICLE INFORMATION</p>
+                <h2 id="formTitle">Add New Vehicle</h2>
+            </div>
+            <button class="close-btn" onclick="closeForm()">×</button>
+        </div>
+
+        <form id="vehicleForm">
+            <input type="hidden" id="vehicleId">
+
+            <div class="form-grid">
+                <label>Vehicle Type
+                    <select id="type" required>
+                        <option value="Car">Car</option>
+                        <option value="Bike">Bike</option>
+                        <option value="Bus">Bus</option>
+                    </select>
+                </label>
+
+                <label>Brand
+                    <input id="brand" placeholder="e.g. Toyota" required>
+                </label>
+
+                <label>Model
+                    <input id="model" placeholder="e.g. Innova" required>
+                </label>
+
+                <label>Vehicle Number
+                    <input id="number" placeholder="e.g. KA01AB1234" required>
+                </label>
+
+                <label>Manufacturing Year
+                    <input id="year" type="number"
+                           min="1900" max="2100" required>
+                </label>
+
+                <label id="extraLabel">Seats
+                    <input id="extra" placeholder="e.g. 5" required>
+                </label>
+
+                <label>Next Maintenance Date
+                    <input id="maintenanceDate" type="date">
+                </label>
+
+                <label>Vehicle Status
+                    <select id="status">
+                        <option>Available</option>
+                        <option>In Service</option>
+                        <option>Inactive</option>
+                    </select>
+                </label>
+            </div>
+
+            <p class="form-note">
+                A sample vehicle photo will be selected automatically
+                according to the vehicle type.
+            </p>
+
+            <div class="form-actions">
+                <button type="button" class="outline-btn"
+                        onclick="closeForm()">Cancel</button>
+                <button type="submit" class="primary-btn"
+                        id="saveButton">Save Vehicle</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Vehicle Details -->
+<div class="modal" id="detailsModal">
+    <div class="modal-box details-box">
+        <button class="close-btn detail-close"
+                onclick="closeDetails()">×</button>
+        <div id="detailsContent"></div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+</body>
+</html>
